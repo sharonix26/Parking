@@ -9,6 +9,10 @@ public class Parking {
     final int LIBRE = 0;
     final int OCUPADO = 1;
 
+    // Store the floor with the most free spaces
+    int maxLibres = -1;
+    int mejorPlanta = 0;
+
     // Create a matrix with 3 floors and 5 parking spaces per floor
     int[][] parking = new int[3][5];
 
@@ -23,14 +27,14 @@ public class Parking {
 
           // Add 1 to display numbering from 1 instead of 0
           System.out.print("Planta " + (planta + 1)
-            + ", plaza " + (plaza + 1) + " (0 = libre o 1 = ocupado ): " );
+              + ", plaza " + (plaza + 1) + " (0 = libre o 1 = ocupado ): ");
 
           // Read user input and store it in the current parking space
           parking[planta][plaza] = entrada.nextInt();
 
-        // Repeat if the input is neither 0 nor 1
+          // Repeat if the input is neither 0 nor 1
         } while (parking[planta][plaza] != LIBRE &&
-                 parking[planta][plaza] != OCUPADO);
+            parking[planta][plaza] != OCUPADO);
 
         // Valid input received - move to the next parking space
       }
@@ -69,11 +73,21 @@ public class Parking {
 
       // Display free spaces on the current floor
       System.out.println("| Plazas libres: " + plazasLibres);
+
+      // Check if the current floor has more free spaces
+      if (plazasLibres > maxLibres) {
+        maxLibres = plazasLibres;
+        mejorPlanta = planta + 1;
+      }
     }
 
     // Display total free and occupied spaces
     System.out.println("\nTotal plazas libres: " + totalLibres);
     System.out.println("Total plazas ocupadas: " + totalOcupadas);
+
+    // Display the floor with the most free spaces
+    System.out.println("Planta con mas plazas libres: "
+        + mejorPlanta + " (" + maxLibres + " plazas)");
 
     entrada.close();
   }
