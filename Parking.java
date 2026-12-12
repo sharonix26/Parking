@@ -41,6 +41,10 @@ public class Parking {
     // Display parking occupancy
     System.out.println("\nEstado del aparcamiento:");
 
+    // Counters for the entire parking
+    int totalLibres = 0;
+    int totalOcupadas = 0;
+
     // Loop through all floors again
     for (int planta = 0; planta < parking.length; planta++) {
 
@@ -57,12 +61,19 @@ public class Parking {
         // Count free parking spaces
         if (parking[planta][plaza] == LIBRE) {
           plazasLibres++;
+          totalLibres++;
+        } else {
+          totalOcupadas++;
         }
       }
 
       // Display free spaces on the current floor
       System.out.println("| Plazas libres: " + plazasLibres);
     }
+
+    // Display total free and occupied spaces
+    System.out.println("\nTotal plazas libres: " + totalLibres);
+    System.out.println("Total plazas ocupadas: " + totalOcupadas);
 
     entrada.close();
   }
