@@ -37,5 +37,33 @@ public class Parking {
 
       // All spaces checked - move to the next floor
     }
+
+    // Display parking occupancy
+    System.out.println("\nEstado del aparcamiento:");
+
+    // Loop through all floors again
+    for (int planta = 0; planta < parking.length; planta++) {
+
+      int plazasLibres = 0; // Reset counter for each floor
+
+      // Display current floor number
+      System.out.print("Planta " + (planta + 1) + ": ");
+
+      for (int plaza = 0; plaza < parking[planta].length; plaza++) {
+
+        // Print all parking spaces on the same line
+        System.out.print(parking[planta][plaza] + " ");
+
+        // Count free parking spaces
+        if (parking[planta][plaza] == LIBRE) {
+          plazasLibres++;
+        }
+      }
+
+      // Display free spaces on the current floor
+      System.out.println("| Plazas libres: " + plazasLibres);
+    }
+
+    entrada.close();
   }
 }
