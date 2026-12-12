@@ -1,22 +1,41 @@
-import java.util.Scanner;
+import java.util.Scanner; // Import Scanner to read user input
 
 public class Parking {
   public static void main(String[] args) {
-    Scanner entrada = new Scanner(System.in);
 
+    Scanner entrada = new Scanner(System.in); // Read input from keyboard
+
+    // Constants - values that cannot be changed
     final int LIBRE = 0;
     final int OCUPADO = 1;
 
+    // Create a matrix with 3 floors and 5 parking spaces per floor
     int[][] parking = new int[3][5];
 
-      for (int planta = 0; planta < parking.length; planta++) {
-        for (int plaza = 0; plaza < parking[planta].length; plaza++) {
+    // Loop through all floors, starting from index 0
+    for (int planta = 0; planta < parking.length; planta++) {
 
-          System.out.println(parking[planta][plaza]);
+      // Loop through all parking spaces on the current floor
+      for (int plaza = 0; plaza < parking[planta].length; plaza++) {
 
+        // Execute at least once before checking the condition
+        do {
 
-        }
+          // Add 1 to display numbering from 1 instead of 0
+          System.out.print("Planta " + (planta + 1)
+            + ", plaza " + (plaza + 1) + " (0 = libre o 1 = ocupado ): " );
+
+          // Read user input and store it in the current parking space
+          parking[planta][plaza] = entrada.nextInt();
+
+        // Repeat if the input is neither 0 nor 1
+        } while (parking[planta][plaza] != LIBRE &&
+                 parking[planta][plaza] != OCUPADO);
+
+        // Valid input received - move to the next parking space
       }
 
+      // All spaces checked - move to the next floor
+    }
   }
 }
