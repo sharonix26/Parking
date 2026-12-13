@@ -1,21 +1,12 @@
 import java.util.Scanner; // Import Scanner to read user input
 
 public class Parking {
-  public static void main(String[] args) {
 
-    Scanner entrada = new Scanner(System.in); // Read input from keyboard
+  // Constants - values that cannot be changed
+  static final int LIBRE = 0;
+  static final int OCUPADO = 1;
 
-    // Constants - values that cannot be changed
-    final int LIBRE = 0;
-    final int OCUPADO = 1;
-
-    // Store the floor with the most free spaces
-    int maxLibres = -1;
-    int mejorPlanta = 0;
-
-    // Create a matrix with 3 floors and 5 parking spaces per floor
-    int[][] parking = new int[3][5];
-
+  public static void leerParking(int[][] parking, Scanner entrada) {
     // Loop through all floors, starting from index 0
     for (int planta = 0; planta < parking.length; planta++) {
 
@@ -29,7 +20,6 @@ public class Parking {
           System.out.print("Planta " + (planta + 1)
               + ", plaza " + (plaza + 1) + " (0 = libre o 1 = ocupado ): ");
 
-
           // reject input that is not an integer
           while (!entrada.hasNextInt()) {
             entrada.next();
@@ -37,16 +27,28 @@ public class Parking {
           }
           // Read user input and store it in the current parking space
           parking[planta][plaza] = entrada.nextInt();
-          
+
           // Repeat if the input is neither 0 nor 1
         } while (parking[planta][plaza] != LIBRE &&
             parking[planta][plaza] != OCUPADO);
 
         // Valid input received - move to the next parking space
       }
-
-      // All spaces checked - move to the next floor
     }
+  }
+
+  public static void main(String[] args) {
+
+    Scanner entrada = new Scanner(System.in); // Read input from keyboard
+
+    // Store the floor with the most free spaces
+    int maxLibres = -1;
+    int mejorPlanta = 0;
+
+    // Create a matrix with 3 floors and 5 parking spaces per floor
+    int[][] parking = new int[3][5];
+
+    leerParking(parking, entrada);
 
     // Display parking occupancy
     System.out.println("\nEstado del aparcamiento:");
