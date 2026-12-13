@@ -193,7 +193,7 @@ public class Parking {
     Scanner entrada = new Scanner(System.in); // Read input from keyboard
 
     // Create a matrix with 3 floors and 5 parking spaces per floor
-    int[][] parking = new int[3][5];
+    int[][] parking = new int[3][4];
 
     leerParking(parking, entrada);
     mostrarParking(parking);
