@@ -96,6 +96,98 @@ public class Parking {
 
   }
 
+  public static void cuadradoMagico(Scanner entrada) {
+    int n;
+
+    // Check that the size is a positive integer
+    do {
+      System.out.print("\nIntroduce el tamano del cuadrado: ");
+
+      while (!entrada.hasNextInt()) {
+        entrada.next();
+        System.out.print("Introduce un numero entero: ");
+      }
+
+      n = entrada.nextInt();
+
+    } while (n <= 0);
+
+    // Create a square matrix
+    int[][] cuadrado = new int[n][n];
+
+    // Loop through all rows
+    for (int fila = 0; fila < cuadrado.length; fila++) {
+
+      // Loop through all columns
+      for (int columna = 0; columna < cuadrado[fila].length; columna++) {
+
+        // Ask the user to enter a number
+        System.out.print("Fila " + (fila + 1)
+            + ", columna " + (columna + 1) + ": ");
+
+        // Reject input that is not an integer
+        while (!entrada.hasNextInt()) {
+          entrada.next();
+          System.out.print("Introduce un numero entero: ");
+        }
+
+        // Save the number in the matrix
+        cuadrado[fila][columna] = entrada.nextInt();
+
+      }
+    }
+
+    // Calculate the sum of the first row
+    long sumaObjetivo = 0;
+
+    for (int columna = 0; columna < n; columna++) {
+      sumaObjetivo += cuadrado[0][columna];
+    }
+    // Assume that the square is magic
+    boolean esMagico = true;
+
+    // Check all rows and columns
+    for (int i = 0; i < n; i++) {
+
+      long sumaFila = 0;
+      long sumaColumna = 0;
+
+      for (int j = 0; j < n; j++) {
+
+        sumaFila += cuadrado[i][j];
+        sumaColumna += cuadrado[j][i];
+      }
+
+      // Check if the sums are different
+      if (sumaFila != sumaObjetivo ||
+          sumaColumna != sumaObjetivo) {
+        esMagico = false;
+      }
+    }
+    // Calculate the sum of both diagonals
+    long diagonalPrincipal = 0;
+    long diagonalSecundaria = 0;
+
+    for (int i = 0; i < n; i++) {
+      diagonalPrincipal += cuadrado[i][i];
+      diagonalSecundaria += cuadrado[i][n - 1 - i];
+    }
+
+    // Check if both diagonals have the correct sum
+    if (diagonalPrincipal != sumaObjetivo ||
+        diagonalSecundaria != sumaObjetivo) {
+      esMagico = false;
+    }
+
+    // Display the final result
+    if (esMagico) {
+      System.out.println("Es un cuadrado magico.");
+      System.out.println("Suma magica: " + sumaObjetivo);
+    } else {
+      System.out.println("No es un cuadrado magico.");
+    }
+  }
+
   public static void main(String[] args) {
 
     Scanner entrada = new Scanner(System.in); // Read input from keyboard
@@ -105,6 +197,7 @@ public class Parking {
 
     leerParking(parking, entrada);
     mostrarParking(parking);
+    cuadradoMagico(entrada);
 
     entrada.close();
   }
