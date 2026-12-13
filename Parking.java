@@ -29,9 +29,15 @@ public class Parking {
           System.out.print("Planta " + (planta + 1)
               + ", plaza " + (plaza + 1) + " (0 = libre o 1 = ocupado ): ");
 
+
+          // reject input that is not an integer
+          while (!entrada.hasNextInt()) {
+            entrada.next();
+            System.out.print("Valor incorrecto. Intreduce 0 o 1: ");
+          }
           // Read user input and store it in the current parking space
           parking[planta][plaza] = entrada.nextInt();
-
+          
           // Repeat if the input is neither 0 nor 1
         } while (parking[planta][plaza] != LIBRE &&
             parking[planta][plaza] != OCUPADO);
