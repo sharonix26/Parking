@@ -7,10 +7,13 @@ public class Parking {
   static final int OCUPADO = 1;
 
   public static void leerParking(int[][] parking, Scanner entrada) {
+
     // Loop through all floors, starting from index 0
+
     for (int planta = 0; planta < parking.length; planta++) {
 
       // Loop through all parking spaces on the current floor
+
       for (int plaza = 0; plaza < parking[planta].length; plaza++) {
 
         // Execute at least once before checking the condition
@@ -25,6 +28,7 @@ public class Parking {
             entrada.next();
             System.out.print("Valor incorrecto. Intreduce 0 o 1: ");
           }
+
           // Read user input and store it in the current parking space
           parking[planta][plaza] = entrada.nextInt();
 
@@ -35,20 +39,14 @@ public class Parking {
         // Valid input received - move to the next parking space
       }
     }
+
   }
 
-  public static void main(String[] args) {
-
-    Scanner entrada = new Scanner(System.in); // Read input from keyboard
+  public static void mostrarParking(int[][] parking) {
 
     // Store the floor with the most free spaces
     int maxLibres = -1;
     int mejorPlanta = 0;
-
-    // Create a matrix with 3 floors and 5 parking spaces per floor
-    int[][] parking = new int[3][5];
-
-    leerParking(parking, entrada);
 
     // Display parking occupancy
     System.out.println("\nEstado del aparcamiento:");
@@ -94,8 +92,19 @@ public class Parking {
     System.out.println("Total plazas ocupadas: " + totalOcupadas);
 
     // Display the floor with the most free spaces
-    System.out.println("Planta con mas plazas libres: "
-        + mejorPlanta + " (" + maxLibres + " plazas)");
+    System.out.println("Planta con mas plazas libres: " + mejorPlanta + " (" + maxLibres + " plazas)");
+
+  }
+
+  public static void main(String[] args) {
+
+    Scanner entrada = new Scanner(System.in); // Read input from keyboard
+
+    // Create a matrix with 3 floors and 5 parking spaces per floor
+    int[][] parking = new int[3][5];
+
+    leerParking(parking, entrada);
+    mostrarParking(parking);
 
     entrada.close();
   }
